@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Implementación en el aula — ¿Cómo ayudarías al personaje?</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="387190c71ed9b224===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-yellow': '#FBE8A6',
+        'on-soft-yellow': '#402D00',
+        'sage-tint': '#E3EFE6',
+        'on-sage-tint': '#173722',
+        'light-primary': '#32533C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6B53',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6C5C3F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3DDB8',
+        'light-on-secondary-container': '#3C2E15',
+        'light-tertiary': '#7A5900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDEA3',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EF',
+        'light-on-background': '#1D1B16',
+        'light-surface': '#FFF9EF',
+        'light-surface-dim': '#DFD9D1',
+        'light-surface-bright': '#FFF9EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F3EDE4',
+        'light-surface-container-high': '#EDE7DE',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1B16',
+        'light-surface-variant': '#DEE4DC',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#727972',
+        'light-outline-variant': '#C2C8C0',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#ABCFB2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Persistent Navigation Rail -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 lg:min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-6 justify-between sticky top-0">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Portafolio Digital</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Innovación Educativa</p>
+          </div>
+        </div>
+
+        <nav aria-label="Secciones del portafolio" class="flex flex-col gap-1.5">
+          <a href="../inicio/Inicio.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Inicio</span>
+          </a>
+          <a href="../el-proyecto/ElProyecto.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">El proyecto</span>
+          </a>
+          <a href="#implementacion" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-sage-tint text-on-sage-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">extension</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Implementación</span>
+          </a>
+          <a href="../evidencias/Evidencias.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Evidencias</span>
+          </a>
+          <a href="../evolucion/Evolucion.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">architecture</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Evolución del prototipo</span>
+          </a>
+          <a href="../impacto/Impacto.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Impacto pedagógico</span>
+          </a>
+          <a href="../analisis/Analisis.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Análisis y aprendizajes</span>
+          </a>
+          <a href="../reflexion/Reflexion.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reflexión final</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-xl bg-light-surface-container p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-soft-yellow text-on-soft-yellow flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ivett Quiroz Mexicano</p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">3.° de Preescolar</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="drawer-left-01-title" class="m-0 min-h-screen w-80 max-w-[85vw] bg-light-surface-container-lowest text-light-on-surface p-5 rounded-r-xl shadow-lg backdrop:bg-light-inverse-surface/40">
+      <header class="flex items-center justify-between pb-4 border-b border-light-outline-variant/60">
+        <div class="flex flex-col">
+          <h2 id="drawer-left-01-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Menú del portafolio</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">8 secciones del proyecto</span>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Cerrar menú de navegación" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav aria-label="Navegación móvil" class="pt-4 flex flex-col gap-1.5">
+        <a href="../inicio/Inicio.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Inicio</span>
+        </a>
+        <a href="../el-proyecto/ElProyecto.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">El proyecto</span>
+        </a>
+        <a href="#implementacion" aria-current="page" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-sage-tint text-on-sage-tint">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">extension</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Implementación</span>
+        </a>
+        <a href="../evidencias/Evidencias.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Evidencias</span>
+        </a>
+        <a href="../evolucion/Evolucion.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">architecture</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Evolución del prototipo</span>
+        </a>
+        <a href="../impacto/Impacto.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">psychology</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Impacto pedagógico</span>
+        </a>
+        <a href="../analisis/Analisis.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Análisis y aprendizajes</span>
+        </a>
+        <a href="../reflexion/Reflexion.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Reflexión final</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <!-- Main App Shell -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-12">
+
+      <!-- Mobile Top App Bar -->
+      <header class="lg:hidden sticky top-0 z-20 bg-light-background/95 border-b border-light-outline-variant/50 px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary truncate">Portafolio Digital</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">Innovación Educativa</p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="open-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </header>
+
+      <main id="implementacion" class="w-full max-w-5xl mx-auto px-5 lg:px-10 pt-5 lg:pt-8 pb-24 lg:pb-8 flex flex-col gap-6 lg:gap-8">
+
+        <!-- Section Header Card -->
+        <section aria-labelledby="page-title" class="bg-light-surface-container rounded-xl p-5 lg:p-6 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">extension</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Capítulo 2</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">2 Fases · 3.° Preescolar</span>
+          </div>
+
+          <h1 id="page-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Implementación en el aula</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Evolución de la propuesta didáctica desde el primer prototipo en mesa hasta la experiencia vivencial en el patio escolar.</p>
+        </section>
+
+        <!-- Two Large Implementation Cards -->
+        <section aria-label="Versiones de implementación" class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+
+          <!-- Card 1: Primera Implementación: Versión 1.0 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-soft-yellow text-on-soft-yellow flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">view_in_ar</span>
+                </div>
+                <div class="min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Primera implementación</span>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Versión 1.0</h2>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Aula</span>
+              </span>
+            </header>
+
+            <!-- Photo Slot -->
+            <figure class="rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeIP9u-jZwgspyJRgEsyvFk4GZNlA1kFsraJw1LTiaGB814SvIqgGpuumnx0JgBRTDqXxE45k0XDA0MUEBv9vXeVTHWpbElJyUpourC5TjrL3aIvOEbhjNzicBxY0eWvqJCLXzuVpOlG-bygG_78hYnUYlOwSVZxlQ8uc8xsneCIVgnR9X7pRRTiazqTqi0o3tJUzDysQs3Hey_5CS7GQEnbWzF-X13kV3E8qUuDlaabrQ1ByttEEfww" alt="Alumna de preescolar construyendo un puente con bloques de colores en la versión 1.0" class="w-full h-44 object-cover" data-stitch-original-src="72de68c4485675ac===../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-b566de.jpg">
+            </figure>
+
+            <!-- Brief Description -->
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la experiencia</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Se presentó el microcuento digital y se invitó a los alumnos a construir un puente utilizando bloques de construcción. Posteriormente, colocaron un conejito de plástico sobre las estructuras para comprobar si podían sostenerlo.
+              </p>
+            </div>
+
+            <!-- Materials Used -->
+            <div class="flex flex-col gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Materiales utilizados</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">tablet_mac</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Microcuento digital</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">toys</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Bloques de construcción</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">cruelty_free</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Conejito de plástico</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Purpose -->
+            <div class="mt-auto rounded-lg bg-light-surface-container-low p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">flag</span>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Propósito de la actividad</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Explorar soluciones iniciales y verificar si las estructuras soportaban al personaje.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Segunda Implementación: Versión 2.0 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-sage-tint text-on-sage-tint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">nature_people</span>
+                </div>
+                <div class="min-w-0">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Segunda implementación</span>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Versión 2.0</h2>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center px-3 py-1 rounded-full bg-sage-tint text-on-sage-tint">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Patio escolar</span>
+              </span>
+            </header>
+
+            <!-- Photo Slot -->
+            <figure class="rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYU_MnrDSXJFjSwklnciGHjnz2VG7zFNTWFToyKbKQaOCIFD1-m31MLKM3YzV1aZs1bN_eO8Zpf1trB7AcWnJf4WwK8TRrQmHv5FDUjWf5x6FmbpqWz9TPMuP7td5eU_jAC2Y0j8FJGuFp2gWOXO_s6LDOEaKEWAkVHz82aoK7E-WJrOQJtB6n7PlfOZE4Vs8dBv4NYAtl4jqsRAdxqIJXSdjhE_liYe2bKByrfuoZrBbUZHrcqXXn4w" alt="Alumno cruzando el charco del patio escolar sobre piezas amarillas de circuito en la versión 2.0" class="w-full h-44 object-cover" data-stitch-original-src="26ca240775075b3e===../../uploads/imagen4-1aeea6.jpg">
+            </figure>
+
+            <!-- Brief Description -->
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la experiencia</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Se conservó el microcuento digital, pero se transformó el reto en una experiencia vivencial. Los alumnos tuvieron que encontrar una manera de cruzar un charco de agua ubicado en el patio escolar, utilizando bloques de construcción, bolsas, material deportivo y didáctico utilizado para circuitos, así como piedras.
+              </p>
+            </div>
+
+            <!-- Materials Used -->
+            <div class="flex flex-col gap-2">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Materiales utilizados</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">toys</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Bloques</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Bolsas</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">directions_run</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Material de circuitos</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">landscape</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Piedras</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Purpose -->
+            <div class="mt-auto rounded-lg bg-light-surface-container-low p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">flag</span>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Propósito de la actividad</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Resolver un problema real en el patio mediante exploración física, selección de materiales y toma de decisiones autónoma.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Visual Comparison & Principal Improvement -->
+        <section aria-labelledby="comparison-heading" class="bg-light-surface-container rounded-xl p-5 lg:p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+            </div>
+            <div>
+              <h2 id="comparison-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                Comparación entre versiones
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Evolución de la experiencia de aprendizaje
+              </p>
+            </div>
+          </div>
+
+          <!-- Comparison Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/50 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Versión 1.0</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-soft-yellow bg-soft-yellow px-2.5 py-0.5 rounded-full">Escala mesa</span>
+              </div>
+              <ul class="flex flex-col gap-1.5">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant shrink-0" aria-hidden="true">desk</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Construcción con bloques en el aula</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant shrink-0" aria-hidden="true">cruelty_free</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Prueba simbólica con conejito</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-primary/40 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Versión 2.0</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sage-tint bg-sage-tint px-2.5 py-0.5 rounded-full">Vivencial</span>
+              </div>
+              <ul class="flex flex-col gap-1.5">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary shrink-0" aria-hidden="true">park</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Reto real en charco del patio escolar</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary shrink-0" aria-hidden="true">diversity_3</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Múltiples materiales y prueba corporal</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Principal Mejora Callout -->
+          <div class="rounded-lg bg-soft-yellow/65 p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-headline-sm text-on-soft-yellow shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-soft-yellow">Principal mejora</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-soft-yellow text-pretty">
+                La segunda aplicación permitió relacionar la historia con una situación concreta del entorno escolar, ampliando las oportunidades de exploración, experimentación y toma de decisiones.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Navigation Actions -->
+        <section aria-label="Navegación entre secciones" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <!-- COMPONENT: button-secondary -->
+          <a href="../el-proyecto/ElProyecto.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-5 py-3 hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Regresar a El proyecto</span>
+          </a>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../evidencias/Evidencias.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continuar a Evidencias</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+
+      </main>
+
+      <!-- Mobile Bottom Navigation Bar -->
+      <nav aria-label="Barra de navegación rápida" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-3 py-2 grid grid-cols-4 items-center">
+        <a href="../inicio/Inicio.html" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Inicio</span>
+        </a>
+        <a href="../el-proyecto/ElProyecto.html" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Proyecto</span>
+        </a>
+        <a href="../evidencias/Evidencias.html" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Evidencias</span>
+        </a>
+        <button id="bottom-menu-btn" type="button" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">apps</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Secciones</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var openBtn = document.getElementById('open-drawer-btn');
+      var bottomMenuBtn = document.getElementById('bottom-menu-btn');
+      var closeBtn = document.getElementById('close-drawer-btn');
+      var drawerLinks = document.querySelectorAll('.drawer-nav-link');
+
+      function openDrawer() {
+        if (drawer && typeof drawer.showModal === 'function') {
+          drawer.showModal();
+        }
+      }
+
+      function closeDrawer() {
+        if (drawer && drawer.open) {
+          drawer.close();
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (bottomMenuBtn) bottomMenuBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+      if (drawer) {
+        drawer.addEventListener('click', function (e) {
+          if (e.target === drawer) closeDrawer();
+        });
+      }
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+    })();
+  </script>
+
+
+</body></html>

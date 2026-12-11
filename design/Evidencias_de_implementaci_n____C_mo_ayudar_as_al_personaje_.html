@@ -1,0 +1,709 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencias de implementación — ¿Cómo ayudarías al personaje?</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="387190c71ed9b224===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'soft-yellow': '#FBE8A6',
+        'on-soft-yellow': '#402D00',
+        'sage-tint': '#E3EFE6',
+        'on-sage-tint': '#173722',
+        'light-primary': '#32533C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A6B53',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#6C5C3F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3DDB8',
+        'light-on-secondary-container': '#3C2E15',
+        'light-tertiary': '#7A5900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDEA3',
+        'light-on-tertiary-container': '#402D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF9EF',
+        'light-on-background': '#1D1B16',
+        'light-surface': '#FFF9EF',
+        'light-surface-dim': '#DFD9D1',
+        'light-surface-bright': '#FFF9EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F3EA',
+        'light-surface-container': '#F3EDE4',
+        'light-surface-container-high': '#EDE7DE',
+        'light-surface-container-highest': '#E7E2D9',
+        'light-on-surface': '#1D1B16',
+        'light-surface-variant': '#DEE4DC',
+        'light-on-surface-variant': '#424842',
+        'light-outline': '#727972',
+        'light-outline-variant': '#C2C8C0',
+        'light-inverse-surface': '#32302A',
+        'light-inverse-on-surface': '#F6F0E7',
+        'light-inverse-primary': '#ABCFB2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Persistent Navigation Rail -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 lg:min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant/60 p-6 justify-between sticky top-0">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Portafolio Digital</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Innovación Educativa</p>
+          </div>
+        </div>
+
+        <nav aria-label="Secciones del portafolio" class="flex flex-col gap-1.5">
+          <a href="../inicio/Inicio.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Inicio</span>
+          </a>
+          <a href="../el-proyecto/ElProyecto.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">El proyecto</span>
+          </a>
+          <a href="../implementacion/Implementacion.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">extension</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Implementación</span>
+          </a>
+          <a href="#evidencias" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-sage-tint text-on-sage-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Evidencias</span>
+          </a>
+          <a href="../evolucion/Evolucion.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">architecture</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Evolución del prototipo</span>
+          </a>
+          <a href="../impacto/Impacto.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Impacto pedagógico</span>
+          </a>
+          <a href="../analisis/Analisis.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">insights</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Análisis y aprendizajes</span>
+          </a>
+          <a href="../reflexion/Reflexion.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reflexión final</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-xl bg-light-surface-container p-4 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-soft-yellow text-on-soft-yellow flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ivett Quiroz Mexicano</p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">3.° de Preescolar</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="drawer-left-01-title" class="m-0 min-h-screen w-80 max-w-[85vw] bg-light-surface-container-lowest text-light-on-surface p-5 rounded-r-xl shadow-lg backdrop:bg-light-inverse-surface/40">
+      <header class="flex items-center justify-between pb-4 border-b border-light-outline-variant/60">
+        <div class="flex flex-col">
+          <h2 id="drawer-left-01-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Menú del portafolio</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">8 secciones del proyecto</span>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Cerrar menú de navegación" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav aria-label="Navegación móvil" class="pt-4 flex flex-col gap-1.5">
+        <a href="../inicio/Inicio.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Inicio</span>
+        </a>
+        <a href="../el-proyecto/ElProyecto.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">El proyecto</span>
+        </a>
+        <a href="../implementacion/Implementacion.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">extension</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Implementación</span>
+        </a>
+        <a href="#evidencias" aria-current="page" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-sage-tint text-on-sage-tint">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Evidencias</span>
+        </a>
+        <a href="../evolucion/Evolucion.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">architecture</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Evolución del prototipo</span>
+        </a>
+        <a href="../impacto/Impacto.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">psychology</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Impacto pedagógico</span>
+        </a>
+        <a href="../analisis/Analisis.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">insights</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Análisis y aprendizajes</span>
+        </a>
+        <a href="../reflexion/Reflexion.html" class="drawer-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Reflexión final</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <!-- Evidence Lightbox Modal -->
+    <dialog id="evidence-lightbox" aria-labelledby="lightbox-title" class="m-auto w-[92vw] max-w-2xl bg-light-surface-container-lowest text-light-on-surface p-5 lg:p-6 rounded-xl shadow-lg border border-light-outline-variant/60 backdrop:bg-light-inverse-surface/50">
+      <header class="flex items-start justify-between gap-3 pb-4 border-b border-light-outline-variant/60">
+        <div class="flex flex-col gap-1">
+          <span id="lightbox-number" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Evidencia 01</span>
+          <h2 id="lightbox-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Título de la evidencia</h2>
+        </div>
+        <button id="close-lightbox-btn" type="button" aria-label="Cerrar vista ampliada" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="pt-4 flex flex-col gap-4">
+        <img id="lightbox-img" src alt class="hidden w-full h-64 sm:h-80 object-contain rounded-lg bg-light-surface-container border border-light-outline-variant/60">
+        <div id="lightbox-placeholder" class="w-full h-64 sm:h-80 rounded-lg bg-light-surface-container border-2 border-dashed border-light-outline-variant flex flex-col items-center justify-center gap-2 p-6 text-center">
+          <div class="w-12 h-12 rounded-full bg-sage-tint text-on-sage-tint flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_a_photo</span>
+          </div>
+          <p id="lightbox-photo-label" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fotografía original 01</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm">
+            Espacio preparado para incorporar la fotografía original de la intervención en formato JPG o PNG.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+          <p id="lightbox-description" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty"></p>
+        </div>
+
+        <div class="rounded-lg bg-sage-tint/50 p-3.5 flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+          <p id="lightbox-interpretation" data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty"></p>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Main App Shell -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 lg:pb-12">
+
+      <!-- Mobile Top App Bar -->
+      <header class="lg:hidden sticky top-0 z-20 bg-light-background/95 border-b border-light-outline-variant/50 px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary truncate">Portafolio Digital</p>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant truncate">Innovación Educativa</p>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="open-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+        </button>
+      </header>
+
+      <main id="evidencias" class="w-full max-w-5xl mx-auto px-5 lg:px-10 pt-5 lg:pt-8 pb-24 lg:pb-8 flex flex-col gap-6 lg:gap-8">
+
+        <!-- Section Header Card -->
+        <section aria-labelledby="page-title" class="bg-light-surface-container rounded-xl p-5 lg:p-6 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Capítulo 3</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">9 Evidencias originales</span>
+          </div>
+
+          <h1 id="page-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Evidencias de implementación</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Galería con nueve evidencias de la intervención en 3.° de preescolar. Toca cualquier fotografía o espacio para ampliarlo.</p>
+        </section>
+
+        <!-- 9 Evidence Cards Grid (1 col mobile, 2 cols desktop) -->
+        <section aria-label="Galería de nueve evidencias" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+
+          <!-- Evidencia 01 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 01</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 01" data-title="Presentación del microcuento digital" data-desc="Los alumnos escuchan la historia del conejito que necesita cruzar el río y dialogan sobre posibles formas de ayudarlo." data-interp="El relato despertó empatía e interés genuino, motivando a expresar ideas propias sin esperar una respuesta única." data-img="../../uploads/imagen1-27d8c9.png">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 01" data-title="Presentación del microcuento digital" data-desc="Los alumnos escuchan la historia del conejito que necesita cruzar el río y dialogan sobre posibles formas de ayudarlo." data-interp="El relato despertó empatía e interés genuino, motivando a expresar ideas propias sin esperar una respuesta única." data-img="../../uploads/imagen1-27d8c9.png" aria-label="Ampliar fotografía 01: El conejo y el puente roto">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvxprwqAanxyQq8Olpd95N1T253BkVFsPEGsOvsaFejU_EPXcAuDOoCmtGKWuEP5OWDs3yUXYCvlf890dmWiDxTipjbkBjUq5juuBjsYGWVlNEnXPWH8hpdlbRlTKhYDFPNOHOWckpxKLM6WBaTOsfVAARszxkbO2vvkpTnyo2uqAmqhEwEQukSthyWZ0cgd8BNgE6Sy9_JlwzimoTTmXj06ely-PFjc7EDTquEetz7MeiZUe_aGX-zg" alt="Portada del microcuento digital El conejo y el puente roto" class="w-full h-full object-cover" data-stitch-original-src="54af8f5a53654482===../../uploads/imagen1-27d8c9.png">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Presentación del microcuento digital</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Los alumnos escuchan la historia del conejito que necesita cruzar el río y dialogan sobre posibles formas de ayudarlo.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                El relato despertó empatía e interés genuino, motivando a expresar ideas propias sin esperar una respuesta única.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 02 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 02</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 02" data-title="Construcción inicial con bloques (V1.0)" data-desc="Cada equipo selecciona bloques de construcción en su mesa para armar un primer puente que cruce el espacio marcado." data-interp="Se observaron los primeros intentos autónomos de organización espacial y equilibrio sin intervención directa." data-img="../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-da701d.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 02" data-title="Construcción inicial con bloques (V1.0)" data-desc="Cada equipo selecciona bloques de construcción en su mesa para armar un primer puente que cruce el espacio marcado." data-interp="Se observaron los primeros intentos autónomos de organización espacial y equilibrio sin intervención directa." data-img="../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-da701d.jpg" aria-label="Ampliar fotografía 02: Construcción inicial con bloques">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQOgEfLlm52ryo3b-v33Lg5QkjMD5ktlrSN6440IsMwSJ6YMvhxv3mqlVal0j1Ri9VCU7DGdv4PeiZKARSvFJLfzlMibxV8FuuLp96YBE1-WepNMVq8aOjOkCpnPhekXzuRsWhj8qJLT3odXsrUmMVbh7FV96H9Wf0Oq3VWWC3J7I4h3BKHcCsD-40IJkeqwR-Pmg_7eBDOQsUIvhKR4zU3W8jIUXbAREKo7F5C-Rh9aSBA2B7veHvSRM" alt="Alumnos de preescolar construyendo una estructura con bloques de colores en su mesa" class="w-full h-full object-cover" data-stitch-original-src="0bc800f6c1184f07===../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-da701d.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Construcción inicial con bloques (V1.0)</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Cada equipo selecciona bloques de construcción en su mesa para armar un primer puente que cruce el espacio marcado.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                Se observaron los primeros intentos autónomos de organización espacial y equilibrio sin intervención directa.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 03 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 03</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 03" data-title="Prueba de resistencia con el conejito" data-desc="Los alumnos colocan un conejito de plástico sobre su puente de bloques para comprobar si la estructura lo sostiene." data-interp="La comprobación inmediata permitió identificar fallas por sí mismos y buscar ajustes sin frustrarse." data-img="../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-643a8e.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 03" data-title="Prueba de resistencia con el conejito" data-desc="Los alumnos colocan un conejito de plástico sobre su puente de bloques para comprobar si la estructura lo sostiene." data-interp="La comprobación inmediata permitió identificar fallas por sí mismos y buscar ajustes sin frustrarse." data-img="../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-643a8e.jpg" aria-label="Ampliar fotografía 03: Prueba de resistencia con el conejito">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1UMdfOoPpCt7M04fabojd2LNAoDMx5N9eZ6g3lNXGqwh2XHNPJR-Rn3Sc4vCrUsKmWJ2Fv7WT42SFlOvCBq0QZURzQnMYQ22Lh3qWjuvtt5yZekrLkh9OzmOgbwrdtSz9fUX9OtTFKh4AW0pzl5mf3aSMkqWfMMNkDr5T5RU-yokhLam_pIuiIyihodUvYXxpH_uTjT1tmuFeZSWA3bz5-yi1XMmBL-iMJxxPlC5AEZkxnWFkEnSY-A" alt="Alumnos probando y ajustando sus puentes de bloques en equipo sobre las mesas" class="w-full h-full object-cover" data-stitch-original-src="a4c8268abcca510d===../../uploads/whatsapp-image-2026-11-20-at-9-07-54-pm-643a8e.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Prueba de resistencia con el conejito</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Los alumnos colocan un conejito de plástico sobre su puente de bloques para comprobar si la estructura lo sostiene.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                La comprobación inmediata permitió identificar fallas por sí mismos y buscar ajustes sin frustrarse.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 04 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 04</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 04" data-title="Observación del reto real en el patio (V2.0)" data-desc="El grupo sale al patio escolar y observa el charco de agua que deben cruzar sin mojarse los zapatos." data-interp="Trasladar el problema al entorno real generó mayor sentido de propósito y curiosidad por explorar soluciones." data-img="../../uploads/imagen2-b3cd21.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 04" data-title="Observación del reto real en el patio (V2.0)" data-desc="El grupo sale al patio escolar y observa el charco de agua que deben cruzar sin mojarse los zapatos." data-interp="Trasladar el problema al entorno real generó mayor sentido de propósito y curiosidad por explorar soluciones." data-img="../../uploads/imagen2-b3cd21.jpg" aria-label="Ampliar fotografía 04: Observación del reto real en el patio">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAhZiHRBFASJ_kt6vyCvLhhFIj-DnAXpaEgrkj6AKmSRvu3qrgbHfrpZLCQpW9PtbSCt9caVLKIaCD5w9p1X7oiDFgJJkuJARh4TFvLyz_tytq_rfLCxzJl6ku_2U12u2odK7j3x_7Ad5R9hx31p9tWGNXmz5QhbCk3ewyr2IN8zRL_MsAdj3NjCbgIxJg0AYbntXRXzBi4tNYWbUYHCDGBhI5p4twd8BLwddS7H6HjhjwHYNnDJefRSk" alt="Grupo de alumnos observando el charco de agua en el patio escolar" class="w-full h-full object-cover" data-stitch-original-src="964a155e4f6d4419===../../uploads/imagen2-b3cd21.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Observación del reto real en el patio (V2.0)</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                El grupo sale al patio escolar y observa el charco de agua que deben cruzar sin mojarse los zapatos.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                Trasladar el problema al entorno real generó mayor sentido de propósito y curiosidad por explorar soluciones.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 05 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 05</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 05" data-title="Selección libre de materiales diversos" data-desc="Los niños eligen entre bloques, bolsas, material deportivo de circuitos y piedras para diseñar su estrategia de cruce." data-interp="La variedad de recursos favoreció la toma de decisiones autónoma y el análisis de resistencia y tamaño." data-img="../../uploads/imagen3-bb58cb.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 05" data-title="Selección libre de materiales diversos" data-desc="Los niños eligen entre bloques, bolsas, material deportivo de circuitos y piedras para diseñar su estrategia de cruce." data-interp="La variedad de recursos favoreció la toma de decisiones autónoma y el análisis de resistencia y tamaño." data-img="../../uploads/imagen3-bb58cb.jpg" aria-label="Ampliar fotografía 05: Selección libre de materiales diversos">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOGFHlr6UC0cl04tMHlxSAt4eaopWin_KwbGybKkJpRPhrVqLePvWALedP46PuvMXGFI1xLA-YPL14VrhxlMZRNxD44UidKpkQG2HeG5QFn-48F4Au__1eAmOjP9qsIAJqG-BF4spdsHy8XvjLwnxtsWxdbTTuIK5DtaZUiOmBEj16b-g_cshlyVtH7yiQhotewJwIAV6ym2YTc-W6bC7jzFVoeQUT548tOIbmalNISl8hpiLp9sbxH_E" alt="Alumnos de preescolar colocando barras y bases de circuito de colores para cruzar el charco del patio" class="w-full h-full object-cover" data-stitch-original-src="6ebb93d369500410===../../uploads/imagen3-bb58cb.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Selección libre de materiales diversos</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Los niños eligen entre bloques, bolsas, material deportivo de circuitos y piedras para diseñar su estrategia de cruce.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                La variedad de recursos favoreció la toma de decisiones autónoma y el análisis de resistencia y tamaño.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 06 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 06</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 06" data-title="Experimentación y ajuste de apoyo" data-desc="Al notar que algunas piezas se mueven en el agua, los alumnos reorganizan piedras y bases deportivas para dar estabilidad." data-interp="Se evidenció perseverancia ante el error, reemplazando la búsqueda de ayuda inmediata por pruebas propias." data-img="../../uploads/imagen5-97d304.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 06" data-title="Experimentación y ajuste de apoyo" data-desc="Al notar que algunas piezas se mueven en el agua, los alumnos reorganizan piedras y bases deportivas para dar estabilidad." data-interp="Se evidenció perseverancia ante el error, reemplazando la búsqueda de ayuda inmediata por pruebas propias." data-img="../../uploads/imagen5-97d304.jpg" aria-label="Ampliar fotografía de Evidencia 06: Experimentación y ajuste de apoyo">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx5obTU2GB3OQqBdisQGLqj3FNYT3FVUMC_j1-ZeBNGJ6rYwqCMCVrU0ktm8zr_nU_SRWrkaNE3Hfd5JZdE1zYcjZjgt4LIHmkVuZ5D76bYCyN34peKRU0cdOcuvyt3Ma5OHJr4D5E_w6IFtLdvMHrO4w8mkeCBc-Ya9RHFNrJUALzPss0r0LRrsvlMIfNhConN9qpxSVUwIeXxo6XsC6I-SOMhT85JT_EDRMtOdgK3cfYyyDR-P44Pjo" alt="Alumnos probando el equilibrio sobre bloques de piedra colocados en la zona húmeda del patio" class="w-full h-full object-cover" data-stitch-original-src="1aad6621ee346432===../../uploads/imagen5-97d304.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Experimentación y ajuste de apoyo</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Al notar que algunas piezas se mueven en el agua, los alumnos reorganizan piedras y bases deportivas para dar estabilidad.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                Se evidenció perseverancia ante el error, reemplazando la búsqueda de ayuda inmediata por pruebas propias.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 07 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 07</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 07" data-title="Cruce colaborativo del charco" data-desc="Los alumnos comprueban su camino construido cruzando por turnos mientras sus compañeros sostienen o ajustan el trayecto." data-interp="La experiencia fortaleció la comunicación entre pares, el respeto de turnos y la confianza corporal." data-img="../../uploads/imagen6-28679b.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 07" data-title="Cruce colaborativo del charco" data-desc="Los alumnos comprueban su camino construido cruzando por turnos mientras sus compañeros sostienen o ajustan el trayecto." data-interp="La experiencia fortaleció la comunicación entre pares, el respeto de turnos y la confianza corporal." data-img="../../uploads/imagen6-28679b.jpg" aria-label="Ampliar fotografía de Evidencia 07: Cruce colaborativo del charco">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjvi4IZ8JPCj5TUbJO6yeE-62E20UfrvBWKmzNALKrbjCwOJ31miJuO_VBlKgCBkkEyloTaOYFP6MEyCVOPPQ7ubZtAAa5gblZwVWD_sgFZxdX6GNroIu4WDJ-6lEXBk574UrUDZ7_zNc9PLS5lhEKimRaj7NqD8f2F6SmlwyRcve-euyny7q4k4EqYvgodGf5dLrIBKZQXENnHM0a7O3OjQC8qSxdEMpfi0h2kpCpy5zfd0I_GjFRHr0" alt="Alumno cruzando por turnos el camino de piedras sobre la zona húmeda mientras sus compañeros observan" class="w-full h-full object-cover" data-stitch-original-src="34c282cb1ad1787c===../../uploads/imagen6-28679b.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cruce colaborativo del charco</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Los alumnos comprueban su camino construido cruzando por turnos mientras sus compañeros sostienen o ajustan el trayecto.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                La experiencia fortaleció la comunicación entre pares, el respeto de turnos y la confianza corporal.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 08 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 08</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 08" data-title="Diversidad de estrategias y materiales para cruzar" data-desc="Los alumnos exploran soluciones propias más allá de los bloques, como cubrir su calzado con bolsas plásticas para atravesar el charco sin mojarse." data-interp="El uso de recursos alternativos evidenció pensamiento divergente, creatividad funcional y autonomía en la resolución de problemas." data-img="../../uploads/imagen7-cd8c1f.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 08" data-title="Diversidad de estrategias y materiales para cruzar" data-desc="Los alumnos exploran soluciones propias más allá de los bloques, como cubrir su calzado con bolsas plásticas para atravesar el charco sin mojarse." data-interp="El uso de recursos alternativos evidenció pensamiento divergente, creatividad funcional y autonomía en la resolución de problemas." data-img="../../uploads/imagen7-cd8c1f.jpg" aria-label="Ampliar fotografía de Evidencia 08: Diversidad de estrategias y materiales para cruzar">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBPD9momxVNHNQBEbcDlN-7O7uLMPwhIG14G-iJRI5kCc-ejVXKXiMxH9u_--tX_qpNGYmkGTESQm3Na6J5obCluWPGPLLvljwaoR3AARAwkja7sJ4YeP7LTET0hoUhEzJJV83G4ZPJDvB7SE_qJgMYI52b8EgP2WPzUyMeHrecsjBcq3B7MnAgQ3KbdFv6lmG6A_aYHr4HL3JsWy9NWGgx7OL8T4j3ebnMXfWUWcMAe-VcOoLU3IPDmI" alt="Alumna cruzando la zona húmeda del patio con bolsas plásticas cubriendo su calzado como estrategia alternativa" class="w-full h-full object-cover" data-stitch-original-src="47bf0effc6c2ac78===../../uploads/imagen7-cd8c1f.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-balance">Diversidad de estrategias y materiales para cruzar</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Los alumnos exploran soluciones propias más allá de los bloques, como cubrir su calzado con bolsas plásticas para atravesar el charco sin mojarse.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                El uso de recursos alternativos evidenció pensamiento divergente, creatividad funcional y autonomía en la resolución de problemas.
+              </p>
+            </div>
+          </article>
+
+          <!-- Evidencia 09 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-xl p-5 border border-light-outline-variant/60 shadow-sm flex flex-col gap-3.5">
+            <header class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-soft-yellow text-on-soft-yellow">Evidencia 09</span>
+              <button type="button" class="open-lightbox-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-primary hover:bg-sage-tint transition-colors duration-state-change" data-num="Evidencia 09" data-title="Diálogo y reflexión grupal" data-desc="Al finalizar, los niños comparten qué materiales funcionaron mejor y cómo lograron resolver el reto del patio." data-interp="Verbalizar su proceso consolidó la metacognición y el reconocimiento de sus propios logros." data-img="../../uploads/imagen8-2e41c9.jpg">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">zoom_in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ampliar</span>
+              </button>
+            </header>
+
+            <button type="button" class="open-lightbox-btn group w-full h-44 rounded-lg overflow-hidden bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary transition-colors duration-state-change" data-num="Evidencia 09" data-title="Diálogo y reflexión grupal" data-desc="Al finalizar, los niños comparten qué materiales funcionaron mejor y cómo lograron resolver el reto del patio." data-interp="Verbalizar su proceso consolidó la metacognición y el reconocimiento de sus propios logros." data-img="../../uploads/imagen8-2e41c9.jpg" aria-label="Ampliar fotografía 09: Diálogo y reflexión grupal">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDD_wnIqrY61EzX9syTQXFJcKTIRCbErYQRKEhCxwFmrRRcxivzs_dkpDdpzX4rXBV5vKaLlsi49u2sz_CQOoMZag2MEZqO5cHlHo3h6xOSKVebaeopCICCz60SEDKOtYaCuckxS01uIlJzeyae6gnNZ4Nyb16vaTWV0iVhLUKwXlWZMlOYp4-psxWz4go7bHpsvkF-pMoae1nMYLa9ZZftcMSdlR3id32FvwlqstGeMJ_fu2e6TFNK55c" alt="Alumnos sentados en círculo en el patio compartiendo su reflexión grupal" class="w-full h-full object-cover" data-stitch-original-src="e9be63235b29bbe4===../../uploads/imagen8-2e41c9.jpg">
+            </button>
+
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Diálogo y reflexión grupal</h2>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Descripción de la actividad</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Al finalizar, los niños comparten qué materiales funcionaron mejor y cómo lograron resolver el reto del patio.
+              </p>
+            </div>
+
+            <div class="mt-auto rounded-lg bg-sage-tint/50 p-3 flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-sage-tint">Interpretación pedagógica</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-sage-tint text-pretty">
+                Verbalizar su proceso consolidó la metacognición y el reconocimiento de sus propios logros.
+              </p>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Bottom Navigation Actions -->
+        <section aria-label="Navegación entre secciones" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+          <!-- COMPONENT: button-secondary -->
+          <a href="../implementacion/Implementacion.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-5 py-3 hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Regresar a Implementación</span>
+          </a>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../evolucion/Evolucion.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continuar a Evolución del prototipo</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+
+      </main>
+
+      <!-- Mobile Bottom Navigation Bar -->
+      <nav aria-label="Barra de navegación rápida" class="lg:hidden fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-3 py-2 grid grid-cols-4 items-center">
+        <a href="../inicio/Inicio.html" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Inicio</span>
+        </a>
+        <a href="../el-proyecto/ElProyecto.html" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lightbulb</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Proyecto</span>
+        </a>
+        <a href="#evidencias" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Evidencias</span>
+        </a>
+        <button id="bottom-menu-btn" type="button" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">apps</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Secciones</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var openBtn = document.getElementById('open-drawer-btn');
+      var bottomMenuBtn = document.getElementById('bottom-menu-btn');
+      var closeBtn = document.getElementById('close-drawer-btn');
+      var drawerLinks = document.querySelectorAll('.drawer-nav-link');
+
+      function openDrawer() {
+        if (drawer && typeof drawer.showModal === 'function') {
+          drawer.showModal();
+        }
+      }
+
+      function closeDrawer() {
+        if (drawer && drawer.open) {
+          drawer.close();
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (bottomMenuBtn) bottomMenuBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+      if (drawer) {
+        drawer.addEventListener('click', function (e) {
+          if (e.target === drawer) closeDrawer();
+        });
+      }
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      // Evidence Lightbox
+      var lightbox = document.getElementById('evidence-lightbox');
+      var closeLightboxBtn = document.getElementById('close-lightbox-btn');
+      var lbNum = document.getElementById('lightbox-number');
+      var lbTitle = document.getElementById('lightbox-title');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbPlaceholder = document.getElementById('lightbox-placeholder');
+      var lbPhotoLabel = document.getElementById('lightbox-photo-label');
+      var lbDesc = document.getElementById('lightbox-description');
+      var lbInterp = document.getElementById('lightbox-interpretation');
+
+      document.querySelectorAll('.open-lightbox-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!lightbox) return;
+          var num = btn.getAttribute('data-num') || '';
+          var title = btn.getAttribute('data-title') || '';
+          var imgSrc = btn.getAttribute('data-img') || '';
+          lbNum.textContent = num;
+          lbTitle.textContent = title;
+          if (imgSrc && lbImg && lbPlaceholder) {
+            lbImg.src = imgSrc;
+            lbImg.alt = title;
+            lbImg.classList.remove('hidden');
+            lbPlaceholder.classList.add('hidden');
+          } else if (lbImg && lbPlaceholder) {
+            lbImg.src = '';
+            lbImg.classList.add('hidden');
+            lbPlaceholder.classList.remove('hidden');
+            lbPhotoLabel.textContent = 'Fotografía original ' + num.replace('Evidencia ', '');
+          }
+          lbDesc.textContent = btn.getAttribute('data-desc') || '';
+          lbInterp.textContent = btn.getAttribute('data-interp') || '';
+          if (typeof lightbox.showModal === 'function') {
+            lightbox.showModal();
+          }
+        });
+      });
+
+      if (closeLightboxBtn && lightbox) {
+        closeLightboxBtn.addEventListener('click', function () {
+          if (lightbox.open) lightbox.close();
+        });
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) lightbox.close();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-soft-yellow: #FBE8A6;
+  --color-on-soft-yellow: #402D00;
+  --color-sage-tint: #E3EFE6;
+  --color-on-sage-tint: #173722;
+  --color-light-primary: #32533C;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #4A6B53;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #6C5C3F;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #F3DDB8;
+  --color-light-on-secondary-container: #3C2E15;
+  --color-light-tertiary: #7A5900;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFDEA3;
+  --color-light-on-tertiary-container: #402D00;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF9EF;
+  --color-light-on-background: #1D1B16;
+  --color-light-surface: #FFF9EF;
+  --color-light-surface-dim: #DFD9D1;
+  --color-light-surface-bright: #FFF9EF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F9F3EA;
+  --color-light-surface-container: #F3EDE4;
+  --color-light-surface-container-high: #EDE7DE;
+  --color-light-surface-container-highest: #E7E2D9;
+  --color-light-on-surface: #1D1B16;
+  --color-light-surface-variant: #DEE4DC;
+  --color-light-on-surface-variant: #424842;
+  --color-light-outline: #727972;
+  --color-light-outline-variant: #C2C8C0;
+  --color-light-inverse-surface: #32302A;
+  --color-light-inverse-on-surface: #F6F0E7;
+  --color-light-inverse-primary: #ABCFB2;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --font-display: "Alata", sans-serif;
+  --font-headline: "Alata", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.4px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 38px;
+  --text-headline-lg--letter-spacing: -0.2px;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.15px;
+  --text-headline-md--font-weight: 400;
+
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 26px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 400;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.25px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0.2px;
+  --text-mono-sm--font-weight: 500;
+
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 240ms;
+  --transition-duration-surface-exit: 160ms;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.material-icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

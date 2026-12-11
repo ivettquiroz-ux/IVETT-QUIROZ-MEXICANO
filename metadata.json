@@ -1,0 +1,8 @@
+{
+  "name": "¿Cómo ayudarías al personaje? — Portafolio Digital",
+  "description": "Portafolio Digital de Innovación Educativa enfocado en fortalecer la autonomía y la resolución de problemas en 3.° de Preescolar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
